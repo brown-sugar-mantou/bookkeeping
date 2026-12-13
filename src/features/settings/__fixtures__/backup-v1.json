@@ -1,0 +1,139 @@
+{
+  "format": "bookkeeping-backup",
+  "version": 1,
+  "exportedAt": 1765584000000,
+  "appVersion": "0.1.0",
+  "accounts": [
+    {
+      "id": "0b9c1f7e-0000-4000-8000-000000000001",
+      "createdAt": 1765000000000,
+      "updatedAt": 1765000000000,
+      "deletedAt": null,
+      "name": "現金",
+      "type": "cash",
+      "currency": "TWD",
+      "initialBalance": 1000,
+      "icon": null,
+      "color": null,
+      "order": 0,
+      "archived": false
+    },
+    {
+      "id": "0b9c1f7e-0000-4000-8000-000000000002",
+      "createdAt": 1765000000000,
+      "updatedAt": 1765000000000,
+      "deletedAt": null,
+      "name": "銀行",
+      "type": "bank",
+      "currency": "TWD",
+      "initialBalance": 50000,
+      "icon": "🏦",
+      "color": "blue",
+      "order": 1,
+      "archived": false
+    }
+  ],
+  "categories": [
+    {
+      "id": "0b9c1f7e-0000-4000-8000-000000000011",
+      "createdAt": 1765000000000,
+      "updatedAt": 1765000000000,
+      "deletedAt": null,
+      "name": "餐飲",
+      "kind": "expense",
+      "icon": "🍜",
+      "color": "orange",
+      "order": 0,
+      "archived": false,
+      "builtinKey": null
+    },
+    {
+      "id": "0b9c1f7e-0000-4000-8000-000000000012",
+      "createdAt": 1765000000000,
+      "updatedAt": 1765000000000,
+      "deletedAt": null,
+      "name": "薪水",
+      "kind": "income",
+      "icon": "💰",
+      "color": "green",
+      "order": 0,
+      "archived": false,
+      "builtinKey": null
+    }
+  ],
+  "transactions": [
+    {
+      "id": "0b9c1f7e-0000-4000-8000-000000000101",
+      "createdAt": 1765100000000,
+      "updatedAt": 1765100000000,
+      "deletedAt": null,
+      "type": "expense",
+      "date": "2026-12-01",
+      "amount": 150,
+      "currency": "TWD",
+      "note": "牛肉麵",
+      "accountId": "0b9c1f7e-0000-4000-8000-000000000001",
+      "categoryId": "0b9c1f7e-0000-4000-8000-000000000011",
+      "toAccountId": null
+    },
+    {
+      "id": "0b9c1f7e-0000-4000-8000-000000000102",
+      "createdAt": 1765100000001,
+      "updatedAt": 1765100000001,
+      "deletedAt": null,
+      "type": "income",
+      "date": "2026-12-05",
+      "amount": 42000,
+      "currency": "TWD",
+      "note": "",
+      "accountId": "0b9c1f7e-0000-4000-8000-000000000002",
+      "categoryId": "0b9c1f7e-0000-4000-8000-000000000012",
+      "toAccountId": null
+    },
+    {
+      "id": "0b9c1f7e-0000-4000-8000-000000000103",
+      "createdAt": 1765100000002,
+      "updatedAt": 1765100000002,
+      "deletedAt": null,
+      "type": "transfer",
+      "date": "2026-12-06",
+      "amount": 3000,
+      "currency": "TWD",
+      "note": "領錢",
+      "accountId": "0b9c1f7e-0000-4000-8000-000000000002",
+      "toAccountId": "0b9c1f7e-0000-4000-8000-000000000001",
+      "categoryId": null
+    },
+    {
+      "id": "0b9c1f7e-0000-4000-8000-000000000104",
+      "createdAt": 1765100000003,
+      "updatedAt": 1765200000000,
+      "deletedAt": 1765200000000,
+      "type": "expense",
+      "date": "2026-12-07",
+      "amount": 999,
+      "currency": "TWD",
+      "note": "已刪除",
+      "accountId": "0b9c1f7e-0000-4000-8000-000000000001",
+      "categoryId": "0b9c1f7e-0000-4000-8000-000000000011",
+      "toAccountId": null
+    }
+  ],
+  "budgets": [
+    {
+      "id": "0b9c1f7e-0000-4000-8000-000000000201",
+      "createdAt": 1765000000000,
+      "updatedAt": 1765000000000,
+      "deletedAt": null,
+      "effectiveFrom": "2026-12",
+      "amount": 20000,
+      "currency": "TWD",
+      "categoryId": null
+    }
+  ],
+  "settings": {
+    "weekStartsOn": 0,
+    "baseCurrency": "TWD",
+    "backupReminderDays": 14
+  }
+}
