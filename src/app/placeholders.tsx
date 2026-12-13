@@ -19,10 +19,6 @@ export function HomePage() {
   return <Placeholder title="首頁" owner="T5" />
 }
 
-export function TransactionsPage() {
-  return <Placeholder title="明細" owner="T4" />
-}
-
 export function ReportsPage() {
   return <Placeholder title="報表" owner="T5" />
 }

@@ -2,12 +2,8 @@ import { lazy, Suspense, useState } from 'react'
 import { HashRouter, Route, Routes } from 'react-router'
 import { InstallGuide } from './InstallGuide'
 import { Layout } from './Layout'
-import {
-  HomePage,
-  ReportsPage,
-  SettingsPage,
-  TransactionsPage,
-} from './placeholders'
+import { TransactionsPage } from '../features/transactions'
+import { HomePage, ReportsPage, SettingsPage } from './placeholders'
 import { dismissInstallGuide, shouldShowInstallGuide } from './standalone'
 
 // 元件展示頁只在開發模式載入，正式版不會打包進去
