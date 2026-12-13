@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+/* 深色模式跟隨系統（Tailwind 預設使用 prefers-color-scheme） */
+:root {
+  color-scheme: light dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overscroll-behavior-y: none;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC',
+    'Helvetica Neue', sans-serif;
+}
