@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import { HashRouter, Route, Routes } from 'react-router'
+import { AccountsPage, CategoriesPage } from '../features/manage'
 import { InstallGuide } from './InstallGuide'
 import { Layout } from './Layout'
 import { TransactionsPage } from '../features/transactions'
@@ -33,6 +34,8 @@ export function App() {
           <Route path="transactions" element={<TransactionsPage />} />
           <Route path="reports" element={<ReportsPage />} />
           <Route path="settings" element={<SettingsPage />} />
+          <Route path="settings/accounts" element={<AccountsPage />} />
+          <Route path="settings/categories" element={<CategoriesPage />} />
           <Route path="*" element={<HomePage />} />
         </Route>
         <Route path="install" element={<InstallGuide />} />
