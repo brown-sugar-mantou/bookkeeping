@@ -8,7 +8,8 @@ import {
   HomePage,
   ReportsPage,
 } from '../features/insights'
-import { SettingsPage, TransactionsPage } from './placeholders'
+import { TransactionsPage } from '../features/transactions'
+import { SettingsPage } from './placeholders'
 import { dismissInstallGuide, shouldShowInstallGuide } from './standalone'
 
 // 元件展示頁只在開發模式載入，正式版不會打包進去

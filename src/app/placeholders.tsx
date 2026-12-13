@@ -1,23 +1,8 @@
 import { Link } from 'react-router'
 
 /*
- * 四個分頁的空殼。之後由各功能任務（T4–T7）以 src/features/* 的頁面元件取代。
+ * 設定頁的空殼。之後由 T7 以 src/features/settings 的頁面取代。
  */
-
-function Placeholder({ title, owner }: { title: string; owner: string }) {
-  return (
-    <section className="p-4">
-      <h1 className="text-2xl font-bold">{title}</h1>
-      <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-        此頁面尚在開發中（{owner}）。
-      </p>
-    </section>
-  )
-}
-
-export function TransactionsPage() {
-  return <Placeholder title="明細" owner="T4" />
-}
 
 export function SettingsPage() {
   return (
