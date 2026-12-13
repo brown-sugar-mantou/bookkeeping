@@ -16,7 +16,8 @@ export class DataError extends Error {
 
   constructor(code: DataErrorCode, message?: string) {
     super(message ?? code)
-    this.name = 'DataError'
+    // 不能叫 'DataError'：Dexie 會把同名錯誤轉成它自己的 Dexie.DataError
+    this.name = 'BookkeepingDataError'
     this.code = code
   }
 }

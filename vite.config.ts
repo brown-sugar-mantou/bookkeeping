@@ -55,6 +55,20 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['src/test/setup.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**'],
+      thresholds: {
+        // 資料層要求 80% 以上（T2 完成標準）
+        'src/data/**': {
+          lines: 80,
+          functions: 80,
+          branches: 80,
+          statements: 80,
+        },
+      },
+    },
     alias: {
       // 測試環境沒有 Service Worker，改用假的註冊模組
       'virtual:pwa-register/react': fileURLToPath(
