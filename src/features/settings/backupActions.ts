@@ -11,7 +11,7 @@ import { fileTimestamp } from './files'
 export function backupToFile(backup: BackupFile, now = new Date()): File {
   return new File(
     [JSON.stringify(backup)],
-    `記帳備份-${fileTimestamp(now)}.json`,
+    `bookkeeping-backup-${fileTimestamp(now)}.json`,
     { type: 'application/json' },
   )
 }
@@ -67,7 +67,7 @@ export function loadPreRestoreSnapshot(): PreRestoreSnapshot | null {
       savedAt,
       file: new File(
         [json],
-        `記帳還原前備份-${fileTimestamp(new Date(savedAt))}.json`,
+        `bookkeeping-before-restore-${fileTimestamp(new Date(savedAt))}.json`,
         { type: 'application/json' },
       ),
     }
@@ -98,7 +98,7 @@ export async function restoreWithSnapshot(
       savedAt: now,
       file: new File(
         [json],
-        `記帳還原前備份-${fileTimestamp(new Date(now))}.json`,
+        `bookkeeping-before-restore-${fileTimestamp(new Date(now))}.json`,
         { type: 'application/json' },
       ),
     },

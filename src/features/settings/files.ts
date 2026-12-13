@@ -28,7 +28,6 @@ export function downloadFile(file: File): void {
   const a = document.createElement('a')
   a.href = url
   a.download = file.name
-  a.rel = 'noopener'
   document.body.append(a)
   a.click()
   a.remove()

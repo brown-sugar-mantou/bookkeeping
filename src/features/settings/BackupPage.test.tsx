@@ -66,7 +66,9 @@ describe('BackupPage', () => {
       }),
     )
     const file = sharedFile()
-    expect(file.name).toMatch(/^記帳備份-\d{4}-\d{2}-\d{2}-\d{4}\.json$/)
+    expect(file.name).toMatch(
+      /^bookkeeping-backup-\d{4}-\d{2}-\d{2}-\d{4}\.json$/,
+    )
     expect(JSON.parse(await file.text())).toEqual(makeBackup())
     expect(screen.getByRole('status')).toHaveTextContent('已備份')
   })
@@ -124,7 +126,7 @@ describe('BackupPage', () => {
     // 還原前的資料可以另存
     await user.click(screen.getByRole('button', { name: /儲存還原前的資料/ }))
     await waitFor(() => expect(share).toHaveBeenCalled())
-    expect(sharedFile().name).toMatch(/^記帳還原前備份-/)
+    expect(sharedFile().name).toMatch(/^bookkeeping-before-restore-/)
   })
 
   it('取代全部模式', async () => {
@@ -182,7 +184,7 @@ describe('BackupPage', () => {
       .click(screen.getByRole('button', { name: '匯出 CSV' }))
     await waitFor(() => expect(share).toHaveBeenCalled())
     const file = sharedFile()
-    expect(file.name).toMatch(/^記帳明細-.*\.csv$/)
+    expect(file.name).toMatch(/^bookkeeping-transactions-.*\.csv$/)
     expect(file.type).toContain('text/csv')
     expect(data.listAccounts).toHaveBeenCalledWith({ includeArchived: true })
     expect(data.updateSettings).not.toHaveBeenCalled()

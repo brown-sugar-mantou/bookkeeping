@@ -116,9 +116,13 @@ export function BackupPage() {
         listCategories({ includeArchived: true }),
       ])
       const csv = buildTransactionsCsv(transactions, accounts, categories)
-      const file = new File([csv], `記帳明細-${fileTimestamp()}.csv`, {
-        type: 'text/csv;charset=utf-8',
-      })
+      const file = new File(
+        [csv],
+        `bookkeeping-transactions-${fileTimestamp()}.csv`,
+        {
+          type: 'text/csv;charset=utf-8',
+        },
+      )
       await deliver(file, false)
     })
 
