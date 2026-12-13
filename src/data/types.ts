@@ -193,7 +193,8 @@ export interface TransactionFilter {
  */
 export interface Budget extends Syncable {
   effectiveFrom: MonthString
-  amount: MinorUnits
+  /** null 表示從該月起不設預算 */
+  amount: MinorUnits | null
   currency: CurrencyCode
   categoryId: Id | null
 }
