@@ -15,16 +15,8 @@ function Placeholder({ title, owner }: { title: string; owner: string }) {
   )
 }
 
-export function HomePage() {
-  return <Placeholder title="首頁" owner="T5" />
-}
-
 export function TransactionsPage() {
   return <Placeholder title="明細" owner="T4" />
-}
-
-export function ReportsPage() {
-  return <Placeholder title="報表" owner="T5" />
 }
 
 export function SettingsPage() {
@@ -32,6 +24,14 @@ export function SettingsPage() {
     <section className="p-4">
       <h1 className="text-2xl font-bold">設定</h1>
       <ul className="mt-4 divide-y divide-gray-200 rounded-xl border border-gray-200 dark:divide-gray-800 dark:border-gray-800">
+        <li>
+          <Link
+            to="/settings/budget"
+            className="flex min-h-11 items-center px-4 py-3"
+          >
+            每月預算
+          </Link>
+        </li>
         <li>
           <Link to="/install" className="flex min-h-11 items-center px-4 py-3">
             安裝教學
