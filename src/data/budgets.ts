@@ -1,4 +1,7 @@
-import { notImplemented } from './notImplemented'
+import { isValidMonthString } from './dates'
+import { db, isLive, newId, now } from './db'
+import { DataError } from './errors'
+import { getSettings } from './settings'
 import type { Budget, MinorUnits, MonthString } from './types'
 
 /**
@@ -8,7 +11,20 @@ import type { Budget, MinorUnits, MonthString } from './types'
 export async function getMonthlyBudget(
   month: MonthString,
 ): Promise<Budget | undefined> {
-  notImplemented(month)
+  const rows = await db.budgets
+    .where('effectiveFrom')
+    .belowOrEqual(month)
+    .filter((b) => isLive(b) && b.categoryId === null)
+    .toArray()
+  return rows.reduce<Budget | undefined>(
+    (best, b) =>
+      !best ||
+      b.effectiveFrom > best.effectiveFrom ||
+      (b.effectiveFrom === best.effectiveFrom && b.updatedAt > best.updatedAt)
+        ? b
+        : best,
+    undefined,
+  )
 }
 
 /**
@@ -19,5 +35,33 @@ export async function setMonthlyBudget(
   fromMonth: MonthString,
   amount: MinorUnits | null,
 ): Promise<void> {
-  notImplemented(fromMonth, amount)
+  if (!isValidMonthString(fromMonth)) {
+    throw new DataError('INVALID_DATE', `月份格式錯誤：${fromMonth}`)
+  }
+  if (amount !== null && !(Number.isSafeInteger(amount) && amount >= 0)) {
+    throw new DataError('INVALID_AMOUNT', '預算必須是 0 以上的整數')
+  }
+  const { baseCurrency } = await getSettings()
+  await db.transaction('rw', db.budgets, async () => {
+    const t = now()
+    const existing = await db.budgets
+      .where('effectiveFrom')
+      .equals(fromMonth)
+      .filter((b) => isLive(b) && b.categoryId === null)
+      .first()
+    if (existing) {
+      await db.budgets.put({ ...existing, amount, updatedAt: t })
+      return
+    }
+    await db.budgets.add({
+      id: newId(),
+      createdAt: t,
+      updatedAt: t,
+      deletedAt: null,
+      effectiveFrom: fromMonth,
+      amount,
+      currency: baseCurrency,
+      categoryId: null,
+    })
+  })
 }

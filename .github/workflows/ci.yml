@@ -26,7 +26,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
-      - run: npm test
+      - run: npm run test:coverage
 
   e2e:
     name: Playwright（WebKit iPhone）
