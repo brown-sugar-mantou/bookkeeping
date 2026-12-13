@@ -24,6 +24,8 @@ npm run build        # 型別檢查 + 打包到 dist/
 npm run preview      # 預覽打包結果（Service Worker 只在這裡啟用）
 ```
 
+設計系統元件展示頁（只在開發模式）：http://localhost:5173/bookkeeping/#/ui
+
 ### 檢查與測試
 
 ```sh
@@ -42,14 +44,14 @@ Vite、React、TypeScript（strict）、Tailwind CSS、React Router（hash 路�
 
 ### 資料夾
 
-| 路徑            | 內容                                       |
-| --------------- | ------------------------------------------ |
-| `src/app/`      | 路由、底部分頁列、更新提示、安裝教學       |
-| `src/data/`     | 資料層（Dexie、型別、統計）                |
-| `src/ui/`       | 設計系統共用元件                           |
-| `src/features/` | 各功能頁面，只依賴 `data/` 與 `ui/`        |
-| `e2e/`          | Playwright 端到端測試                      |
-| `public/`       | App 圖示（佔位，`npm run icons` 重新產生） |
+| 路徑            | 內容                                                          |
+| --------------- | ------------------------------------------------------------- |
+| `src/app/`      | 路由、底部分頁列、更新提示、安裝教學                          |
+| `src/data/`     | 資料層（Dexie、型別、統計）                                   |
+| `src/ui/`       | 設計系統共用元件                                              |
+| `src/features/` | 各功能頁面，只依賴 `data/` 與 `ui/`                           |
+| `e2e/`          | Playwright 端到端測試                                         |
+| `public/`       | App 圖示（原稿 `scripts/icon.svg`，`npm run icons` 重新產生） |
 
 ### 部署
 

@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const PORT = 4173
+/** 開發伺服器：只用來測元件展示頁（#/ui 只在開發模式存在） */
+export const DEV_PORT = 5174
 
 /**
  * 端到端測試：用 WebKit（Safari 的引擎）模擬 iPhone，測試正式打包後的網站。
@@ -30,10 +32,18 @@ export default defineConfig({
         },
       ]
     : [{ name: 'iphone-webkit', use: { ...devices['iPhone 15'] } }],
-  webServer: {
-    command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
-    url: `http://localhost:${PORT}/bookkeeping/`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
+      url: `http://localhost:${PORT}/bookkeeping/`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+    {
+      command: `npm run dev -- --port ${DEV_PORT} --strictPort`,
+      url: `http://localhost:${DEV_PORT}/bookkeeping/`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+  ],
 })

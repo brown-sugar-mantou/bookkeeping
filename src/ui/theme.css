@@ -1,0 +1,245 @@
+/*
+ * 設計系統 tokens（T8）。
+ *
+ * 用法：元件一律使用語意化的 Tailwind class（bg-surface、text-muted、text-income…），
+ * 不直接寫 gray-900 / dark:gray-100。深色模式預設跟隨系統；
+ * 在任何元素上加 data-theme="light" 或 data-theme="dark" 可強制該區塊的主題。
+ */
+
+@theme inline {
+  /* 顏色 */
+  --color-bg: var(--ui-bg);
+  --color-surface: var(--ui-surface);
+  --color-surface-2: var(--ui-surface-2);
+  --color-fill: var(--ui-fill);
+  --color-selected: var(--ui-selected);
+  --color-fg: var(--ui-fg);
+  --color-muted: var(--ui-muted);
+  --color-separator: var(--ui-separator);
+  --color-brand: var(--ui-brand);
+  --color-on-brand: var(--ui-on-brand);
+  --color-income: var(--ui-income);
+  --color-expense: var(--ui-expense);
+  --color-transfer: var(--ui-transfer);
+  --color-danger: var(--ui-expense);
+  --color-warning: var(--ui-warning);
+  --color-warning-soft: var(--ui-warning-soft);
+  --color-scrim: var(--ui-scrim);
+
+  /* 分類調色盤（色名與 Category.color 相同） */
+  --color-cat-red: var(--cat-red);
+  --color-cat-orange: var(--cat-orange);
+  --color-cat-amber: var(--cat-amber);
+  --color-cat-yellow: var(--cat-yellow);
+  --color-cat-lime: var(--cat-lime);
+  --color-cat-green: var(--cat-green);
+  --color-cat-teal: var(--cat-teal);
+  --color-cat-cyan: var(--cat-cyan);
+  --color-cat-blue: var(--cat-blue);
+  --color-cat-indigo: var(--cat-indigo);
+  --color-cat-purple: var(--cat-purple);
+  --color-cat-pink: var(--cat-pink);
+  --color-cat-brown: var(--cat-brown);
+  --color-cat-gray: var(--cat-gray);
+}
+
+@theme {
+  /* 字級：對照 iOS Dynamic Type 預設大小 */
+  --text-large-title: 2.125rem; /* 34 */
+  --text-large-title--line-height: 2.5rem;
+  --text-large-title--font-weight: 700;
+  --text-title: 1.75rem; /* 28 */
+  --text-title--line-height: 2.125rem;
+  --text-title--font-weight: 700;
+  --text-title-2: 1.375rem; /* 22 */
+  --text-title-2--line-height: 1.75rem;
+  --text-title-2--font-weight: 600;
+  --text-headline: 1.0625rem; /* 17 semibold */
+  --text-headline--line-height: 1.375rem;
+  --text-headline--font-weight: 600;
+  --text-body: 1.0625rem; /* 17 */
+  --text-body--line-height: 1.375rem;
+  --text-callout: 1rem; /* 16：輸入框至少 16px，iOS 才不會自動放大 */
+  --text-callout--line-height: 1.3125rem;
+  --text-subhead: 0.9375rem; /* 15 */
+  --text-subhead--line-height: 1.25rem;
+  --text-footnote: 0.8125rem; /* 13 */
+  --text-footnote--line-height: 1.125rem;
+  --text-caption: 0.75rem; /* 12 */
+  --text-caption--line-height: 1rem;
+
+  --radius-card: 0.75rem;
+  --radius-sheet: 1.25rem;
+
+  --animate-sheet-in: ui-sheet-in 240ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-fade-in: ui-fade-in 200ms ease-out;
+
+  @keyframes ui-sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes ui-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* ---------- 淺色 ---------- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --ui-bg: #f2f2f7;
+  --ui-surface: #ffffff;
+  --ui-surface-2: #ffffff;
+  --ui-fill: rgb(118 118 128 / 0.12);
+  --ui-selected: #ffffff;
+  --ui-fg: #111827;
+  --ui-muted: #6b7280;
+  --ui-separator: #e2e2e7;
+  --ui-brand: #0f766e;
+  --ui-on-brand: #ffffff;
+  --ui-income: #15803d;
+  --ui-expense: #dc2626;
+  --ui-transfer: #2563eb;
+  --ui-warning: #92400e;
+  --ui-warning-soft: #fef3c7;
+  --ui-scrim: rgb(0 0 0 / 0.35);
+
+  --cat-red: #ef4444;
+  --cat-orange: #f97316;
+  --cat-amber: #f59e0b;
+  --cat-yellow: #eab308;
+  --cat-lime: #84cc16;
+  --cat-green: #22c55e;
+  --cat-teal: #14b8a6;
+  --cat-cyan: #06b6d4;
+  --cat-blue: #3b82f6;
+  --cat-indigo: #6366f1;
+  --cat-purple: #a855f7;
+  --cat-pink: #ec4899;
+  --cat-brown: #a16207;
+  --cat-gray: #6b7280;
+}
+
+/* ---------- 深色 ----------
+ * 下面兩段數值必須相同（theme.test.ts 會檢查）：
+ * 第一段給「跟隨系統」，第二段給 data-theme="dark" 強制深色。
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ui-bg: #000000;
+    --ui-surface: #1c1c1e;
+    --ui-surface-2: #2c2c2e;
+    --ui-fill: rgb(118 118 128 / 0.24);
+    --ui-selected: #636366;
+    --ui-fg: #f3f4f6;
+    --ui-muted: #9ca3af;
+    --ui-separator: #38383a;
+    --ui-brand: #2dd4bf;
+    --ui-on-brand: #042f2e;
+    --ui-income: #4ade80;
+    --ui-expense: #f87171;
+    --ui-transfer: #60a5fa;
+    --ui-warning: #fcd34d;
+    --ui-warning-soft: #451a03;
+    --ui-scrim: rgb(0 0 0 / 0.6);
+
+    --cat-red: #f87171;
+    --cat-orange: #fb923c;
+    --cat-amber: #fbbf24;
+    --cat-yellow: #facc15;
+    --cat-lime: #a3e635;
+    --cat-green: #4ade80;
+    --cat-teal: #2dd4bf;
+    --cat-cyan: #22d3ee;
+    --cat-blue: #60a5fa;
+    --cat-indigo: #818cf8;
+    --cat-purple: #c084fc;
+    --cat-pink: #f472b6;
+    --cat-brown: #d4a373;
+    --cat-gray: #9ca3af;
+  }
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ui-bg: #000000;
+  --ui-surface: #1c1c1e;
+  --ui-surface-2: #2c2c2e;
+  --ui-fill: rgb(118 118 128 / 0.24);
+  --ui-selected: #636366;
+  --ui-fg: #f3f4f6;
+  --ui-muted: #9ca3af;
+  --ui-separator: #38383a;
+  --ui-brand: #2dd4bf;
+  --ui-on-brand: #042f2e;
+  --ui-income: #4ade80;
+  --ui-expense: #f87171;
+  --ui-transfer: #60a5fa;
+  --ui-warning: #fcd34d;
+  --ui-warning-soft: #451a03;
+  --ui-scrim: rgb(0 0 0 / 0.6);
+
+  --cat-red: #f87171;
+  --cat-orange: #fb923c;
+  --cat-amber: #fbbf24;
+  --cat-yellow: #facc15;
+  --cat-lime: #a3e635;
+  --cat-green: #4ade80;
+  --cat-teal: #2dd4bf;
+  --cat-cyan: #22d3ee;
+  --cat-blue: #60a5fa;
+  --cat-indigo: #818cf8;
+  --cat-purple: #c084fc;
+  --cat-pink: #f472b6;
+  --cat-brown: #d4a373;
+  --cat-gray: #9ca3af;
+}
+
+/* ---------- 安全區域（瀏海、動態島、底部橫條） ----------
+ * pt-safe / pb-safe / pl-safe / pr-safe / px-safe：只留安全區域
+ * pt-safe-4、pb-safe-4…：安全區域與指定間距取較大者（沒有瀏海的機型也有留白）
+ */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pl-safe {
+  padding-left: env(safe-area-inset-left);
+}
+@utility pr-safe {
+  padding-right: env(safe-area-inset-right);
+}
+@utility px-safe {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+@utility pt-safe-* {
+  padding-top: max(env(safe-area-inset-top), --spacing(--value(integer)));
+}
+@utility pb-safe-* {
+  padding-bottom: max(env(safe-area-inset-bottom), --spacing(--value(integer)));
+}
+
+/* 金額等數字對齊用 */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-in,
+  .animate-fade-in {
+    animation: none;
+  }
+}
